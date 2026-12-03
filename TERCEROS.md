@@ -18,7 +18,7 @@ Cada `.zip` trae sus textos de licencia en la carpeta `licencias/`.
 | NumPy (incluye OpenBLAS) | BSD-3-Clause y otras permisivas | https://github.com/numpy/numpy |
 | tokenizers | Apache-2.0 | https://github.com/huggingface/tokenizers |
 | huggingface_hub, hf-xet | Apache-2.0 | https://github.com/huggingface/huggingface_hub |
-| tkinterdnd2 (incluye tkdnd) | MIT / BSD | https://github.com/Eliav2/tkinterdnd2 |
+| PySide6 y shiboken6 (Qt for Python) | LGPL v3 | https://code.qt.io/cgit/pyside/pyside-setup.git |
 | tqdm | MPL-2.0 y MIT | https://github.com/tqdm/tqdm |
 | certifi | MPL-2.0 | https://github.com/certifi/python-certifi |
 | protobuf, flatbuffers, httpx, httpcore, h11, anyio, idna, click, colorama, filelock, fsspec, packaging, PyYAML, typing_extensions | BSD / MIT / Apache-2.0 / PSF | Ver `licencias/` en el programa |
@@ -35,7 +35,7 @@ Cada `.zip` trae sus textos de licencia en la carpeta `licencias/`.
 | OpenSSL 1.1 | PyAV (lo usa SRT) | OpenSSL / SSLeay (ver [permiso adicional](EXCEPCION-GPL.md)) | https://github.com/openssl/openssl |
 | OpenSSL 3 | Python | Apache-2.0 | https://github.com/openssl/openssl |
 | Intel OpenMP Runtime (libiomp5) | CTranslate2 | Intel Simplified Software License (ver [permiso adicional](EXCEPCION-GPL.md)) | No disponible (binario de Intel) |
-| Tcl/Tk 8.6 | Python | Licencia de Tcl/Tk (tipo BSD) | https://www.tcl.tk |
+| Qt 6 (QtCore, QtGui, QtWidgets, QtSvg y complementos de plataforma) | PySide6 | LGPL v3 | https://code.qt.io/cgit/qt/qtbase.git |
 | Cargador de PyInstaller | PyInstaller | GPL v2 o posterior con excepción para programas compilados | https://github.com/pyinstaller/pyinstaller |
 
 La versión exacta de FFmpeg y sus bibliotecas corresponde a la usada por el paquete `av`

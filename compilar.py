@@ -35,12 +35,6 @@ ARCHIVO_LICENCIA = re.compile(r"(licen[cs]e|copying|notice|authors)", re.IGNOREC
 
 
 def compilar():
-    # El Python de Laragon no encuentra Tcl/Tk por sí solo; PyInstaller lo necesita para empaquetarlo.
-    tcl = Path(sys.base_prefix) / "tcl"
-    for var, carpeta in (("TCL_LIBRARY", "tcl8.6"), ("TK_LIBRARY", "tk8.6")):
-        if var not in os.environ and (tcl / carpeta).is_dir():
-            os.environ[var] = str(tcl / carpeta)
-
     PyInstaller.__main__.run([
         str(AQUI / "app.pyw"),
         "--name", "Transcriptor",
@@ -52,7 +46,7 @@ def compilar():
         "--clean",
         "--collect-all", "faster_whisper",   # incluye el detector de silencios (assets/*.onnx)
         "--collect-all", "ctranslate2",
-        "--collect-all", "tkinterdnd2",      # arrastrar y soltar
+        "--exclude-module", "tkinter",       # la ventana usa Qt: así no se incluye Tcl/Tk
         "--collect-binaries", "onnxruntime",
         "--distpath", str(DIST),
         "--workpath", str(AQUI / "build"),

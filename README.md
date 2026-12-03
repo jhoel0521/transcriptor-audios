@@ -3,7 +3,8 @@
 Convierte audios a texto (por ejemplo, las notas de voz de WhatsApp) con [Whisper](https://github.com/openai/whisper),
 **en tu propia computadora y gratis**. Los audios no salen de tu equipo: después de la primera vez funciona sin internet.
 
-- Ventana simple: eliges o arrastras un audio y el texto aparece en pantalla, listo para copiar.
+- Ventana simple: arrastras uno o muchos audios y el texto aparece en pantalla, listo para copiar.
+- Historial: todo lo transcrito queda guardado en tu equipo, ordenado en carpetas y con buscador.
 - Muy buena calidad en español (también detecta otros idiomas).
 - Acepta audios de cualquier duración: `.ogg`, `.opus`, `.mp3`, `.m4a`, `.wav`, `.mp4`, `.webm`, `.flac`, `.aac`.
 - Funciona en **Windows**, **Linux** y **Mac**.
@@ -33,17 +34,32 @@ o compilarlo por su cuenta (ver "Compilar el programa").
 ## Cómo se usa
 
 1. Abre el programa.
-2. Haz clic en **"Seleccionar audio..."** o arrastra el audio encima de la ventana.
-3. Espera: el texto va apareciendo y el título de la ventana muestra el avance.
+2. Arrastra uno o varios audios (o una carpeta) encima de la ventana, o haz clic en **"Agregar audios"**.
+   Puedes seguir agregando audios mientras transcribe: se van poniendo **en cola**.
+3. Cada audio terminado aparece en **Resultados**. Haz clic en uno para ver su texto a la derecha,
+   y luego en **Copiar** o **Guardar .txt**. Haz clic en un audio de la cola para ver el texto mientras se escribe.
    En una computadora normal, un audio de 2 minutos tarda alrededor de 1 minuto.
-4. Cuando diga **"Listo"**, haz clic en **"Copiar todo"**.
 
-Otras opciones: **Guardar .txt...**, **Limpiar**, **Cancelar**, **Con tiempos** (marca el minuto de cada frase)
+### Historial y carpetas
+
+- Todo queda guardado en el **historial** (la carpeta `datos/` junto al programa). Al volver a abrir el programa,
+  las transcripciones siguen ahí. Si agregas un audio que ya transcribiste, no lo vuelve a transcribir.
+- Usa **"+ Nueva carpeta"** para ordenar los resultados ("Clientes", "Familia"...).
+- **Arrastra** uno o varios resultados (Ctrl o Shift para elegir varios) **encima de una carpeta** para moverlos.
+- **Arrastra** resultados **al escritorio o a una carpeta de Windows** y se crea un `.txt` por cada uno.
+  Si los sueltas en un chat o un documento, se pega el texto.
+- Si sueltas audios **encima de una carpeta**, se transcriben y quedan guardados ahí.
+- El **buscador** encuentra palabras en todas las transcripciones.
+- Puedes corregir el texto a mano: los cambios se guardan solos.
+- Clic derecho en un resultado: copiar, guardar, mover a otra carpeta, mostrar el audio original o borrarlo del historial
+  (los audios nunca se borran).
+
+Otras opciones: **Con tiempos** (marca el minuto de cada frase), **Detener todo**
 y **Modelo** ("Preciso" o "Rápido", que es más veloz pero se equivoca más).
 
 ## Ejecutar desde el código
 
-Requiere Python 3.10 o más reciente. En Linux instala antes `sudo apt install python3-venv python3-tk`.
+Requiere Python 3.10 o más reciente. En Linux instala antes `sudo apt install python3-venv libxcb-cursor0`.
 
 ```bash
 git clone https://github.com/jhoel0521/transcriptor-audios.git
@@ -109,7 +125,8 @@ Debian 12 o superior, Mint 21 o superior y Fedora 36 o superior.
 
 | Archivo | Qué hace |
 |---|---|
-| `app.pyw` | La ventana |
+| `app.pyw` | La ventana (PySide6 / Qt) |
+| `historial.py` | El historial y las carpetas (base de datos SQLite en `datos/`) |
 | `transcribir.py` | La transcripción (la usa la ventana, y también funciona sola desde la terminal) |
 | `compilar.py` | Genera el programa portable con PyInstaller |
 | `Dockerfile.linux` | Compila la versión de Linux dentro de Docker |

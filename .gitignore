@@ -3,8 +3,9 @@
 __pycache__/
 *.pyc
 
-# Transcripciones generadas (privadas)
+# Transcripciones generadas e historial de la ventana (privados)
 transcripciones/
+datos/
 
 # Audios: nunca subirlos
 *.ogg
